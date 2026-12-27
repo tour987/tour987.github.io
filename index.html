@@ -1,67 +1,24 @@
 ---
 layout: default
 ---
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span> FIELD NOTES · 沿途所见，落笔成文</p>
-    <h1 id="hero-title">{{ site.title }}</h1>
-    <p class="hero__tagline">{{ site.tagline }}</p>
-    <p class="hero__intro">{{ site.description }}这里的字迹会慢慢长成一片小小的原野。</p>
-    <div class="hero__actions">
-      <a class="button button--primary" href="#latest">开始阅读 <span aria-hidden="true">↓</span></a>
-      <a class="button button--ghost" href="{{ '/about/' | relative_url }}">关于这里 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<div class="home">
+  <section class="home-hero" aria-labelledby="site-title">
+    <h1 id="site-title">{{ site.title }}</h1>
+    <p>{{ site.tagline }}</p>
+  </section>
 
-  <aside class="hero-note" aria-label="最新文章">
-    <div class="hero-note__tape" aria-hidden="true"></div>
-    <div class="hero-note__head">
-      <span>最新一笔</span>
-      <span class="hero-note__no">NO. {{ site.posts | size | prepend: '0' | slice: -2, 2 }}</span>
+  <section class="home-section" aria-labelledby="posts-title">
+    <div class="section-heading">
+      <h2 id="posts-title">文章</h2>
+      <a class="text-link" href="{{ '/archive/' | relative_url }}">全部文章 <span aria-hidden="true">→</span></a>
     </div>
-    {% if site.posts.size > 0 %}
-      {% assign latest = site.posts.first %}
-      <time class="hero-note__date" datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time>
-      <h2 class="hero-note__title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
-      {% if latest.description %}<p class="hero-note__excerpt">{{ latest.description | escape }}</p>{% endif %}
-      <a class="text-link hero-note__link" href="{{ latest.url | relative_url }}">翻开这一篇 <span aria-hidden="true">→</span></a>
-    {% else %}
-      <p class="hero-note__excerpt">第一篇文章正在路上。</p>
-    {% endif %}
-    <span class="hero-note__stamp" aria-hidden="true">慢慢写<br>常常记</span>
-  </aside>
-</section>
 
-<section class="latest" id="latest" aria-labelledby="latest-title">
-  <header class="section-heading">
-    <div>
-      <p class="eyebrow">RECENT WRITING</p>
-      <h2 id="latest-title">最近写下的</h2>
-    </div>
-    <a class="text-link" href="{{ '/archive/' | relative_url }}">全部文章 <span aria-hidden="true">→</span></a>
-  </header>
-
-  <div class="post-grid">
-    {% for post in site.posts limit: 6 %}
-      {% if forloop.first %}
-        {% include post-card.html post=post featured=true %}
+    <div class="post-list">
+      {% for post in site.posts limit: 8 %}
+        {% include post-card.html post=post %}
       {% else %}
-        {% include post-card.html post=post featured=false %}
-      {% endif %}
-    {% else %}
-      <p class="empty-state">这里还没有文章，第一篇文章正在路上。</p>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="home-about" aria-labelledby="about-preview-title">
-  <div class="home-about__label">
-    <span class="eyebrow">ABOUT THIS PLACE</span>
-    <span class="home-about__mark" aria-hidden="true">✦</span>
-  </div>
-  <div class="home-about__body">
-    <h2 id="about-preview-title">一方安静的地方，<br>存放认真想过的事。</h2>
-    <p>学习中的顿悟、动手后的复盘、读书时划下的句子，都值得被好好记下来。写得不必快，但要真诚；不必宏大，但要清楚。</p>
-    <a class="text-link" href="{{ '/about/' | relative_url }}">认识这个博客 <span aria-hidden="true">→</span></a>
-  </div>
-</section>
+        <p class="empty-state">还没有文章，第一篇正在路上。</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
