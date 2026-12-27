@@ -1,3 +1,6 @@
+---
+layout: default
+---
 {% assign words = content | strip_html | size %}
 {% assign minutes = words | divided_by: 350 | at_least: 1 %}
 <article class="post">
