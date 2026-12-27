@@ -17,9 +17,10 @@
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try {
-        localStorage.setItem('tour-notes-theme', next);
+        localStorage.setItem('tour987-blog-theme', next);
       } catch (error) {
         // 浏览器禁用本地存储时，主题切换仍然对当前页面有效。
+      // 主题偏好保存在 localStorage 的 tour987-blog-theme 中。
       }
       syncThemeButton();
     });
