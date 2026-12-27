@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="沿途手记标志">
-  <rect width="64" height="64" rx="19" fill="#21332e"/>
-  <circle cx="43" cy="21" r="9" fill="#e5815f"/>
-  <path d="M5 48c13-14 20-12 29-4s18-2 26-15" fill="none" stroke="#f7f0e3" stroke-width="4" stroke-linecap="round"/>
-  <path d="M4 57c15-10 24-7 33-1s17 0 24-8" fill="none" stroke="#8eaf9e" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
-  <circle cx="16" cy="27" r="2.2" fill="#e5815f"/>
-</svg>
