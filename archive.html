@@ -1,0 +1,34 @@
+---
+layout: page
+title: "文章归档"
+eyebrow: "ARCHIVE"
+description: "所有写下来的字，按时间排在这里。"
+permalink: "/archive/"
+---
+{% if site.posts.size == 0 %}
+<p class="empty-state">还没有文章。等第一篇文字落下，这里就会热闹起来。</p>
+{% else %}
+<p class="archive-summary">共 <strong>{{ site.posts | size }}</strong> 篇文章，继续慢慢写。</p>
+{% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<div class="archive">
+  {% for year in posts_by_year %}
+  <section class="archive-year" aria-labelledby="year-{{ year.name }}">
+    <div class="archive-year__heading">
+      <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+      <span>{{ year.items | size }} 篇</span>
+    </div>
+    <ol class="archive-list">
+      {% for post in year.items %}
+      {% assign words = post.content | strip_html | size %}
+      {% assign minutes = words | divided_by: 350 | at_least: 1 %}
+      <li class="archive-item">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <span class="archive-item__meta">{{ post.categories | first | default: "随笔" }} · {{ minutes }} 分钟</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
