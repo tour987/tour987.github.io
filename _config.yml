@@ -1,0 +1,47 @@
+# 博客的基本信息 —— 想改名字、简介，只管改这里。
+title: "沿途手记"
+tagline: "把一路学到的东西，写下来。"
+description: "tour987 的个人博客，记录学习、技术与生活里的所见所思。"
+author:
+  name: "tour987"
+  handle: "tour987"
+url: "https://tour987.github.io"
+baseurl: ""
+lang: "zh-CN"
+timezone: "Asia/Shanghai"
+since: 2026
+
+# 文章地址：/posts/2026/12/27/hello-world/
+permalink: "/posts/:year/:month/:day/:title/"
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: "feed.xml"
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules
