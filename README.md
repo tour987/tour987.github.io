@@ -1,6 +1,6 @@
-# tour987 的博客
+# tour987's blog
 
-这是 `tour987` 的个人博客源码。网站使用 [Jekyll](https://jekyllrb.com/) 生成，通过 GitHub Pages 自动发布。
+这是 `tour987` 的个人博客 `tour987's blog` 的源码。网站使用 [Jekyll](https://jekyllrb.com/) 生成，通过 GitHub Pages 自动发布。
 
 - **博客地址**：<https://tour987.github.io>
 - **文章目录**：`_posts/`
