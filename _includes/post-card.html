@@ -2,27 +2,19 @@
 {% assign words = post.content | strip_html | size %}
 {% assign minutes = words | divided_by: 350 | at_least: 1 %}
 {% assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | strip %}
-<article class="post-card{% if include.featured %} post-card--featured{% endif %}">
-  <div class="post-card__top">
-    <div class="post-card__meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-      <span class="meta-dot" aria-hidden="true"></span>
-      <span>约 {{ minutes }} 分钟阅读</span>
-      {% if include.featured %}<span class="featured-label">置顶 · 最新</span>{% endif %}
-    </div>
-    {% if include.featured %}<span class="post-card__star" aria-hidden="true">✦</span>{% endif %}
+<article class="post-item">
+  <div class="post-item__meta">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+    <span aria-hidden="true">·</span>
+    <span>约 {{ minutes }} 分钟阅读</span>
   </div>
-
-  <h2 class="post-card__title">
+  <h2 class="post-item__title">
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
   </h2>
-  {% if summary != "" %}<p class="post-card__summary">{{ summary | escape }}</p>{% endif %}
-
-  <div class="post-card__bottom">
-    <div class="post-card__tags" aria-label="文章分类与标签">
-      {% for category in post.categories %}<span class="tag tag--solid">{{ category | escape }}</span>{% endfor %}
-      {% for tag in post.tags %}<span class="tag"># {{ tag | escape }}</span>{% endfor %}
-    </div>
-    <a class="text-link" href="{{ post.url | relative_url }}" aria-label="阅读全文：{{ post.title | escape }}">阅读全文 <span aria-hidden="true">→</span></a>
+  {% if summary != "" %}<p class="post-item__summary">{{ summary | escape }}</p>{% endif %}
+  {% if post.categories.size > 0 %}
+  <div class="post-item__tags" aria-label="文章分类">
+    {% for category in post.categories %}<span class="tag">{{ category | escape }}</span>{% endfor %}
   </div>
+  {% endif %}
 </article>
