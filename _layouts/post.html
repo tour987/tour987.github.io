@@ -1,0 +1,50 @@
+{% assign words = content | strip_html | size %}
+{% assign minutes = words | divided_by: 350 | at_least: 1 %}
+<article class="post">
+  <header class="post-hero">
+    <a class="back-link" href="{{ '/archive/' | relative_url }}"><span aria-hidden="true">←</span> 全部文章</a>
+    <div class="post-hero__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %m 月 %d 日" }}</time>
+      <span class="meta-dot" aria-hidden="true"></span>
+      <span>约 {{ minutes }} 分钟阅读</span>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-hero__lead">{{ page.description | escape }}</p>{% endif %}
+    {% if page.categories or page.tags %}
+    <div class="post-hero__tags">
+      {% for category in page.categories %}<span class="tag tag--solid">{{ category | escape }}</span>{% endfor %}
+      {% for tag in page.tags %}<span class="tag"># {{ tag | escape }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <div class="post-footer__signoff">
+      <span class="post-footer__ornament" aria-hidden="true">✦</span>
+      <p>谢谢你读到这里。</p>
+    </div>
+
+    {% if page.previous or page.next %}
+    <nav class="post-nav" aria-label="相邻文章">
+      {% if page.previous %}
+      <a class="post-nav__item" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav__label"><span aria-hidden="true">←</span> 上一篇</span>
+        <strong>{{ page.previous.title | escape }}</strong>
+      </a>
+      {% else %}<span class="post-nav__item post-nav__item--empty" aria-hidden="true"></span>{% endif %}
+      {% if page.next %}
+      <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav__label">下一篇 <span aria-hidden="true">→</span></span>
+        <strong>{{ page.next.title | escape }}</strong>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+
+    <a class="text-link post-footer__all" href="{{ '/archive/' | relative_url }}">回到全部文章 <span aria-hidden="true">→</span></a>
+  </footer>
+</article>
